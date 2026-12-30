@@ -228,6 +228,7 @@ struct WeatherApp {
       connectTimeout: 3000,
       readTimeout: 3000
     }, (err: Error, data: http.HttpResponse) => {
+      req.destroy();
       if (err || data.responseCode !== 200) {
         this.setLocateError();
         return;
@@ -265,6 +266,7 @@ struct WeatherApp {
       connectTimeout: 3000,
       readTimeout: 3000
     }, (err: Error, data: http.HttpResponse) => {
+      reqLive.destroy();
       if (!err && data.result) {
         try {
           let res = JSON.parse(data.result.toString()) as AmapLiveResponse;
@@ -294,6 +296,7 @@ struct WeatherApp {
       readTimeout: 3000
     },
       (err: Error, data: http.HttpResponse) => {
+        reqForecast.destroy();
         this.isRefreshing = false;
         if (this.showUpdateTips) {
           this.updateTips = "更新完成";

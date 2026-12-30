@@ -466,6 +466,7 @@ export struct City_Management {
         connectTimeout: 3000,
         readTimeout: 3000
       }, (err: Error, data: http.HttpResponse) => {
+        reqForecast.destroy();
         if (err || !data.result) {
           console.error('Debug: [城市天气] 请求失败', JSON.stringify(err));
           this.updateCityCardWithDefault(cityName);
@@ -489,6 +490,7 @@ export struct City_Management {
                 connectTimeout: 3000,
                 readTimeout: 3000
               }, (errLive: Error, dataLive: http.HttpResponse) => {
+                reqLive.destroy();
                 let currentTemp = today.daytemp; // 默认使用白天温度
                 
                 if (!errLive && dataLive.result) {
